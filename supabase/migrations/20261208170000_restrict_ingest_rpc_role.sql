@@ -1,0 +1,1 @@
+revoke execute on function public.ingest_event(text,text,text,text,text,text,jsonb) from authenticated;
