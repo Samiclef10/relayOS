@@ -24,6 +24,7 @@ export default function EndpointsPage() {
   const [newSecret, setNewSecret] = useState("");
   const [newPublicId, setNewPublicId] = useState("");
   const [copied, setCopied] = useState(false);
+  const [origin, setOrigin] = useState("");
 
   const loadEndpoints = useCallback(async () => {
     const supabase = createClient();
@@ -53,7 +54,7 @@ export default function EndpointsPage() {
     setLoading(false);
   }, []);
 
-  useEffect(() => { loadEndpoints(); }, [loadEndpoints]);
+  useEffect(() => { setOrigin(window.location.origin); loadEndpoints(); }, [loadEndpoints]);
 
   async function createEndpoint(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -90,7 +91,7 @@ export default function EndpointsPage() {
     setCreating(false);
   }
 
-  const example = `curl -X POST "${typeof window === "undefined" ? "" : window.location.origin}/api/v1/events" \\\
+  const example = `curl -X POST "${origin}/api/v1/events" \\\
   -H "Content-Type: application/json" \\\
   -H "x-relayos-endpoint: ${newPublicId}" \\\
   -H "Authorization: Bearer ${newSecret}" \\\
