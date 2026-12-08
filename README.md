@@ -23,6 +23,11 @@ RelayOS helps teams observe connected business workflows, detect failures and de
 - 256 KB event payload limit
 - 120 event requests per minute per endpoint
 - Idempotent event storage when `external_event_id` is supplied
+- Workflow monitor configuration with trigger and expected event types
+- Event correlation using a shared `correlation_id`
+- Automatic workflow completion when expected events arrive
+- Timeout detection every minute with incident creation
+- Per-endpoint ingestion limit of 120 events per minute
 
 ## Event ingestion
 
@@ -65,4 +70,4 @@ Never put a Supabase secret key or service role key in a `NEXT_PUBLIC_` variable
 
 ## Roadmap
 
-The next milestone is workflow monitor configuration and outcome correlation. Event ingestion records events but does not yet execute workflow analysis, create incidents automatically, or perform recovery actions.
+Workflow monitor configuration, event correlation, automatic completion and timeout incident creation are now implemented. AI-assisted diagnosis, richer multi-step workflow paths, notifications and recovery actions remain on the roadmap.
