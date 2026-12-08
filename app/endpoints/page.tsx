@@ -2,7 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Activity, ArrowLeft, Check, Copy, LoaderCircle, Plus, RadioTower } from "lucide-react";
+import { Activity, ArrowLeft, Copy, LoaderCircle, Plus, RadioTower } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Endpoint = {
@@ -91,11 +91,13 @@ export default function EndpointsPage() {
     setCreating(false);
   }
 
-  const example = `curl -X POST "${origin}/api/v1/events" \\\
-  -H "Content-Type: application/json" \\\
-  -H "x-relayos-endpoint: ${newPublicId}" \\\
-  -H "Authorization: Bearer ${newSecret}" \\\
-  -d '{"event_type":"lead.created","source":"website","correlation_id":"lead-123","payload":{"email":"customer@example.com"}}'`;
+  const example = [
+    `curl -X POST "${origin}/api/v1/events"`,
+    `  -H "Content-Type: application/json"`,
+    `  -H "x-relayos-endpoint: ${newPublicId}"`,
+    `  -H "Authorization: Bearer ${newSecret}"`,
+    `  -d '{"event_type":"lead.created","source":"website","correlation_id":"lead-123","payload":{"email":"customer@example.com"}}'`,
+  ].join(" \\\n");
 
   async function copyExample() {
     await navigator.clipboard.writeText(example);
