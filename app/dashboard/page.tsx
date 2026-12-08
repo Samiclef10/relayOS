@@ -30,7 +30,7 @@ export default async function DashboardPage() {
     { label: "Events received", value: String(events.count ?? 0), note: "Events stored in this workspace", icon: Activity },
     { label: "Active monitors", value: String(workflows.count ?? 0), note: "Workflow monitors enabled", icon: Workflow },
     { label: "Open incidents", value: String(incidents.count ?? 0), note: "Incidents needing attention", icon: BellRing },
-    { label: "Workspace role", value: membership.role, note: "Your access level", icon: CircleCheck },
+    { label: "Workspace role", value: membership?.role ?? "member", note: "Your access level", icon: CircleCheck },
   ];
 
   return (
