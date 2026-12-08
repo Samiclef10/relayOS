@@ -56,9 +56,9 @@ export async function POST(request: Request) {
     _public_id: publicId,
     _secret: secret,
     _event_type: eventType,
-    _source: typeof body.source === "string" ? body.source : null,
-    _correlation_id: typeof body.correlation_id === "string" ? body.correlation_id : null,
-    _external_event_id: typeof body.external_event_id === "string" ? body.external_event_id : null,
+    _source: typeof body.source === "string" ? body.source.trim() || null : null,
+    _correlation_id: typeof body.correlation_id === "string" ? body.correlation_id.trim() || null : null,
+    _external_event_id: typeof body.external_event_id === "string" ? body.external_event_id.trim() || null : null,
     _payload: payload,
   });
 
