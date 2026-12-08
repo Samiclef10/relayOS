@@ -124,7 +124,7 @@ export default function EndpointsPage() {
 
         {newSecret && <section className="mt-6 rounded-2xl border border-amber-700/50 bg-amber-950/20 p-6">
           <h2 className="font-semibold text-amber-200">Save this endpoint secret now</h2>
-          <p className="mt-2 text-sm leading-6 text-amber-100/70">This secret is shown only once. RelayOS stores its hash, not the original value. Copy it into your integration's secure secret store before leaving this page.</p>
+          <p className="mt-2 text-sm leading-6 text-amber-100/70">This secret is shown only once. RelayOS stores its hash, not the original value. Copy it into your integration&apos;s secure secret store before leaving this page.</p>
           <div className="mt-4 break-all rounded-xl border border-amber-800/50 bg-[#0c1421] p-4 font-mono text-xs text-amber-100">{newSecret}</div>
           <button onClick={copyExample} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-200 px-4 py-2.5 text-sm font-semibold text-amber-950"><Copy size={15} /> {copied ? "Example copied" : "Copy integration example"}</button>
           <pre className="mt-4 overflow-x-auto rounded-xl bg-[#0c1421] p-4 text-xs leading-6 text-slate-300">{example}</pre>
