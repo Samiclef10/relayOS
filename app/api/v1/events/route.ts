@@ -1,0 +1,67 @@
+import { NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+
+export const runtime = "nodejs";
+
+export async function POST(request: Request) {
+  const contentLength = Number(request.headers.get("content-length") ?? "0");
+  if (contentLength > 262144) {
+    return NextResponse.json({ error: "Request body exceeds the 256 KB limit." }, { status: 413 });
+  }
+
+  const publicId = request.headers.get("x-relayos-endpoint");
+  const authorization = request.headers.get("authorization") ?? "";
+  const secret = authorization.startsWith("Bearer ") ? authorization.slice(7).trim() : "";
+
+  if (!publicId || !secret) {
+    return NextResponse.json(
+      { error: "Provide x-relayos-endpoint and a Bearer endpoint secret." },
+      { status: 401 }
+    );
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
+  }
+
+  const eventType = typeof body.event_type === "string" ? body.event_type.trim() : "";
+  const payload = body.payload === undefined ? {} : body.payload;
+  if (!eventType || typeof payload !== "object" || payload === null || Array.isArray(payload)) {
+    return NextResponse.json(
+      { error: "event_type is required and payload must be a JSON object." },
+      { status: 400 }
+    );
+  }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) {
+    return NextResponse.json({ error: "Event ingestion is not configured." }, { status: 503 });
+  }
+
+  const supabase = createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+  const { data, error } = await supabase.rpc("ingest_event", {
+    _public_id: publicId,
+    _secret: secret,
+    _event_type: eventType,
+    _source: typeof body.source === "string" ? body.source : null,
+    _correlation_id: typeof body.correlation_id === "string" ? body.correlation_id : null,
+    _external_event_id: typeof body.external_event_id === "string" ? body.external_event_id : null,
+    _payload: payload,
+  });
+
+  if (error) {
+    const unauthorized = error.code === "28000" || error.message.includes("Invalid endpoint credentials");
+    return NextResponse.json(
+      { error: unauthorized ? "Invalid endpoint credentials." : error.message },
+      { status: unauthorized ? 401 : 400 }
+    );
+  }
+
+  return NextResponse.json({ accepted: true, event_id: data }, { status: 202 });
+}
