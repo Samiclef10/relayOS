@@ -11,7 +11,7 @@ export async function GET() {
       workspaceCreation: true,
       endpointManagement: true,
       eventIngestion: true,
-      workflowMonitoring: false,
+      workflowMonitoring: true,
       automatedRecovery: false,
     },
   });
