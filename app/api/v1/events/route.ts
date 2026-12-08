@@ -70,5 +70,12 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!data) {
+    return NextResponse.json(
+      { error: "This endpoint has reached its limit of 120 events per minute. Try again shortly." },
+      { status: 429, headers: { "Retry-After": "60" } }
+    );
+  }
+
   return NextResponse.json({ accepted: true, event_id: data }, { status: 202 });
 }
