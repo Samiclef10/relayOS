@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Activity, ArrowLeft, Clock3, RadioTower } from "lucide-react";
+import { Activity, Clock3, RadioTower } from "lucide-react";
+import WorkspaceShell from "@/components/workspace-shell";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function EventsPage() {
@@ -25,9 +26,9 @@ export default async function EventsPage() {
     .limit(50);
 
   return (
+    <WorkspaceShell active="events">
     <main className="min-h-screen px-6 py-8 md:px-10">
       <div className="mx-auto max-w-6xl">
-        <Link href="/dashboard" className="inline-flex items-center gap-2 text-sm text-relay-muted hover:text-relay-mint"><ArrowLeft size={16} /> Back to workspace</Link>
         <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
           <div><div className="text-sm font-medium text-relay-mint">EVENT ACTIVITY</div><h1 className="mt-2 text-3xl font-semibold">Events</h1><p className="mt-2 text-sm text-relay-muted">The latest events received by your workspace.</p></div>
           <Link href="/endpoints" className="inline-flex items-center gap-2 rounded-lg bg-relay-mint px-4 py-3 text-sm font-semibold text-relay-ink"><RadioTower size={16} /> Manage endpoints</Link>
@@ -40,5 +41,6 @@ export default async function EventsPage() {
         <footer className="mt-12 border-t border-relay-line py-6 text-xs text-relay-muted">RelayOS by IHEETII TECHNOLOGIES LIMITED</footer>
       </div>
     </main>
+    </WorkspaceShell>
   );
 }
