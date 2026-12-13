@@ -15,7 +15,7 @@ type Investigation = {
   detected_at: string;
   event_id: string | null;
   events: { event_type: string; source: string | null; correlation_id: string | null; payload: Record<string, unknown>; received_at: string } | null;
-  diagnoses: { id: string; summary: string; likely_causes: string[]; recommended_actions: string[]; confidence: number | null; created_at: string }[];
+  diagnoses: { id: string; summary: string; likely_causes: string[]; recommended_actions: string[]; confidence: number | null; created_at: string; model_name: string | null }[];
 };
 
 export default function InvestigationsPage() {
