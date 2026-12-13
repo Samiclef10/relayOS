@@ -36,7 +36,7 @@ export default async function DashboardPage() {
   return (
     <main className="min-h-screen lg:grid lg:grid-cols-[250px_1fr]">
       <aside className="hidden border-r border-relay-line bg-[#101a2a] p-6 lg:block">
-        <Link href="/" className="flex items-center gap-3">
+        <Link href="/dashboard" aria-label="RelayOS overview" className="flex items-center gap-3">
           <div className="grid h-10 w-10 place-items-center rounded-xl bg-relay-mint text-relay-ink"><Activity size={22} /></div>
           <div><div className="text-lg font-semibold tracking-tight">RelayOS</div><div className="text-xs text-relay-muted">by IHEETII</div></div>
         </Link>
