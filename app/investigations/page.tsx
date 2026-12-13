@@ -38,7 +38,7 @@ export default function InvestigationsPage() {
     if (!membership?.organization_id) { window.location.href = "/onboarding"; return; }
     setOrganizationId(membership.organization_id);
     const { data, error: queryError } = await supabase.from("incidents")
-      .select("id,title,description,severity,status,detected_at,event_id,events(event_type,source,correlation_id,payload,received_at),diagnoses(id,summary,likely_causes,recommended_actions,confidence,created_at)")
+      .select("id,title,description,severity,status,detected_at,event_id,events(event_type,source,correlation_id,payload,received_at),diagnoses(id,summary,likely_causes,recommended_actions,confidence,created_at,model_name)")
       .eq("organization_id", membership.organization_id)
       .in("status", ["open", "investigating"])
       .order("detected_at", { ascending: false });
