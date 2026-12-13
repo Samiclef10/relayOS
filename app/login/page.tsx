@@ -20,7 +20,7 @@ export default function LoginPage() {
     const supabase = createClient();
     const { error: authError } = await supabase.auth.signInWithOtp({
       email: email.trim(),
-      options: { emailRedirectTo: `${(process.env.NEXT_PUBLIC_APP_URL || window.location.origin).replace(/\/$/, "")}/auth/callback` },
+      options: { emailRedirectTo: `${(process.env.NEXT_PUBLIC_APP_URL || window.location.origin).replace(/\\/$/, "")}/auth/callback` },
     });
     if (authError) {
       setError(authError.message);
@@ -35,11 +35,9 @@ export default function LoginPage() {
     <main className="min-h-screen bg-[#0b1220] text-white lg:grid lg:grid-cols-2">
       <section className="relative hidden min-h-screen overflow-hidden border-r border-relay-line bg-[#101a2a] p-12 lg:flex lg:flex-col lg:justify-between xl:p-16">
         <div className="pointer-events-none absolute -right-32 top-1/4 h-96 w-96 rounded-full bg-relay-mint/10 blur-3xl" />
-        <div className="relative">
-          <Link href="/" className="inline-flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-relay-mint text-relay-ink"><Activity size={23}/></span>
-            <span><span className="block text-xl font-semibold tracking-tight">RelayOS</span><span className="block text-xs text-relay-muted">by IHEETII Technologies</span></span>
-          </Link>
+        <div className="relative flex items-center gap-3">
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-relay-mint text-relay-ink"><Activity size={23}/></span>
+          <span><span className="block text-xl font-semibold tracking-tight">RelayOS</span><span className="block text-xs text-relay-muted">by IHEETII Technologies</span></span>
         </div>
         <div className="relative max-w-xl">
           <div className="text-xs font-semibold uppercase tracking-[.22em] text-relay-mint">Business workflow intelligence</div>
@@ -54,14 +52,12 @@ export default function LoginPage() {
 
       <section className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8">
         <div className="w-full max-w-md">
-          <Link href="/" className="mb-12 inline-flex items-center gap-2 text-sm text-relay-muted transition hover:text-relay-mint lg:hidden"><ArrowLeft size={16}/> Back to RelayOS</Link>
-          <div className="mb-10">
-            <Link href="/" className="inline-flex items-center gap-2 text-sm text-relay-mint hover:text-white"><ArrowLeft size={15}/> Return to homepage</Link>
-            <div className="mt-8 text-xs font-semibold uppercase tracking-[.2em] text-relay-mint">Welcome back</div>
+          <Link href="/" className="inline-flex items-center gap-2 text-sm text-relay-muted transition hover:text-relay-mint"><ArrowLeft size={16}/> Back to homepage</Link>
+          <div className="mb-10 mt-10">
+            <div className="text-xs font-semibold uppercase tracking-[.2em] text-relay-mint">Welcome back</div>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Sign in to RelayOS</h2>
             <p className="mt-3 text-sm leading-6 text-relay-muted">Enter your work email. We will send you a secure, passwordless sign in link.</p>
           </div>
-
           <form onSubmit={submit} className="rounded-2xl border border-relay-line bg-relay-panel p-6 sm:p-8">
             <label className="mb-2 block text-sm font-medium text-slate-200" htmlFor="email">Work email address</label>
             <input id="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@company.com" className="w-full rounded-xl border border-relay-line bg-[#0c1421] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-relay-mint focus:ring-2 focus:ring-relay-mint/10"/>
@@ -71,7 +67,6 @@ export default function LoginPage() {
             {message && <p role="status" className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-900/60 bg-emerald-950/30 p-3 text-sm leading-6 text-emerald-300"><CheckCircle2 size={17} className="mt-1 shrink-0"/>{message}</p>}
             {error && <p role="alert" className="mt-4 rounded-xl border border-red-900/60 bg-red-950/30 p-3 text-sm leading-6 text-red-300">{error}</p>}
           </form>
-
           <p className="mt-6 text-center text-xs leading-6 text-relay-muted">By continuing, you agree to use RelayOS in accordance with the workspace terms and privacy policy.</p>
           <div className="mt-12 border-t border-relay-line pt-6 text-center text-xs text-relay-muted">RelayOS by IHEETII TECHNOLOGIES LIMITED</div>
         </div>
