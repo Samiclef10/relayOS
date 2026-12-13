@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Activity, BellRing, Cable, CircleCheck, Workflow } from "lucide-react";
 
 type WorkspaceShellProps = {
-  active: "overview" | "events" | "endpoints" | "workflows" | "incidents";
+  active: "overview" | "events" | "endpoints" | "workflows" | "incidents" | "investigations";
   children: React.ReactNode;
 };
 
@@ -12,6 +12,7 @@ const navigation = [
   { label: "Endpoints", href: "/endpoints", key: "endpoints" },
   { label: "Workflow monitors", href: "/workflows", key: "workflows" },
   { label: "Incidents", href: "/incidents", key: "incidents" },
+  { label: "Investigations", href: "/investigations", key: "investigations" },
 ] as const;
 
 export default function WorkspaceShell({ active, children }: WorkspaceShellProps) {
@@ -32,7 +33,6 @@ export default function WorkspaceShell({ active, children }: WorkspaceShellProps
               {item.label}
             </Link>
           ))}
-          <div className="rounded-xl px-4 py-3 text-sm text-slate-500">Investigations</div>
           <div className="rounded-xl px-4 py-3 text-sm text-slate-500">Recoveries</div>
           <div className="rounded-xl px-4 py-3 text-sm text-slate-500">Integrations</div>
         </nav>
