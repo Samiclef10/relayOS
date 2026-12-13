@@ -1,8 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import Link from "next/link";
-import { Activity, ArrowLeft, ArrowRight, CheckCircle2, LoaderCircle, ShieldCheck } from "lucide-react";
+import { Activity, ArrowRight, CheckCircle2, LoaderCircle, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -52,8 +51,7 @@ export default function LoginPage() {
 
       <section className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8">
         <div className="w-full max-w-md">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-relay-muted transition hover:text-relay-mint"><ArrowLeft size={16}/> Back to homepage</Link>
-          <div className="mb-10 mt-10">
+          <div className="mb-10">
             <div className="text-xs font-semibold uppercase tracking-[.2em] text-relay-mint">Welcome back</div>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Sign in to RelayOS</h2>
             <p className="mt-3 text-sm leading-6 text-relay-muted">Enter your work email. We will send you a secure, passwordless sign in link.</p>
