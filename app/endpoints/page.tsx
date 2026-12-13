@@ -2,7 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Activity, ArrowLeft, Copy, LoaderCircle, Plus, RadioTower } from "lucide-react";
+import { Activity, ArrowLeft, CheckCircle2, Copy, LoaderCircle, Plus, RadioTower, Send } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Endpoint = {
@@ -25,6 +25,9 @@ export default function EndpointsPage() {
   const [newPublicId, setNewPublicId] = useState("");
   const [copied, setCopied] = useState(false);
   const [origin, setOrigin] = useState("");
+  const [testing, setTesting] = useState(false);
+  const [testResult, setTestResult] = useState("");
+  const [testError, setTestError] = useState("");
 
   const loadEndpoints = useCallback(async () => {
     const supabase = createClient();
@@ -104,6 +107,40 @@ export default function EndpointsPage() {
     setCopied(true);
   }
 
+  async function sendTestEvent() {
+    if (!newPublicId || !newSecret || testing) return;
+    setTesting(true);
+    setTestResult("");
+    setTestError("");
+    try {
+      const response = await fetch(`${origin}/api/v1/events`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-relayos-endpoint": newPublicId,
+          Authorization: `Bearer ${newSecret}`,
+        },
+        body: JSON.stringify({
+          event_type: "relayos.test",
+          source: "relayos.dashboard",
+          correlation_id: `dashboard-test-${crypto.randomUUID()}`,
+          payload: { message: "Test event sent from the RelayOS dashboard", test: true },
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.accepted) {
+        setTestError(result.error || `Test event failed with HTTP ${response.status}.`);
+      } else {
+        setTestResult(`Test event accepted. Event ID: ${result.event_id}`);
+        await loadEndpoints();
+      }
+    } catch {
+      setTestError("Could not reach RelayOS. Check your connection and try again.");
+    } finally {
+      setTesting(false);
+    }
+  }
+
   return (
     <main className="min-h-screen px-6 py-8 md:px-10">
       <div className="mx-auto max-w-5xl">
@@ -124,9 +161,15 @@ export default function EndpointsPage() {
 
         {newSecret && <section className="mt-6 rounded-2xl border border-amber-700/50 bg-amber-950/20 p-6">
           <h2 className="font-semibold text-amber-200">Save this endpoint secret now</h2>
-          <p className="mt-2 text-sm leading-6 text-amber-100/70">This secret is shown only once. RelayOS stores its hash, not the original value. Copy it into your integration&apos;s secure secret store before leaving this page.</p>
+          <p className="mt-2 text-sm leading-6 text-amber-100/70">This secret is shown only once. RelayOS stores its hash, not the original value. Save it securely before leaving this page. The test button below uses it now to send a real test event.</p>
           <div className="mt-4 break-all rounded-xl border border-amber-800/50 bg-[#0c1421] p-4 font-mono text-xs text-amber-100">{newSecret}</div>
           <button onClick={copyExample} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-200 px-4 py-2.5 text-sm font-semibold text-amber-950"><Copy size={15} /> {copied ? "Example copied" : "Copy integration example"}</button>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <button onClick={sendTestEvent} disabled={testing} className="inline-flex items-center gap-2 rounded-lg bg-relay-mint px-4 py-2.5 text-sm font-semibold text-relay-ink disabled:opacity-60">{testing ? <LoaderCircle size={15} className="animate-spin" /> : <Send size={15} />} {testing ? "Sending test event..." : "Send test event"}</button>
+            <Link href="/events" className="text-sm text-relay-mint hover:underline">View received events</Link>
+          </div>
+          {testResult && <p role="status" className="mt-3 flex items-center gap-2 text-sm text-emerald-300"><CheckCircle2 size={16} /> {testResult}</p>}
+          {testError && <p role="alert" className="mt-3 text-sm text-red-300">{testError}</p>}
           <pre className="mt-4 overflow-x-auto rounded-xl bg-[#0c1421] p-4 text-xs leading-6 text-slate-300">{example}</pre>
         </section>}
 
