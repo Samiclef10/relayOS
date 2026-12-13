@@ -16,6 +16,10 @@ type Integration = {
   endpoint?: { name: string; public_id: string; last_received_at: string | null } | null;
 };
 
+type IntegrationRow = Omit<Integration, "endpoint"> & {
+  endpoints: { name: string; public_id: string; last_received_at: string | null } | { name: string; public_id: string; last_received_at: string | null }[] | null;
+};
+
 const upcoming = [
   { name: "GoHighLevel", detail: "CRM events, contacts, opportunities and workflow outcomes" },
   { name: "HubSpot", detail: "Contacts, deals, lifecycle changes and automation events" },
@@ -47,7 +51,7 @@ export default function IntegrationsPage() {
       .eq("organization_id", membership.organization_id)
       .order("created_at", { ascending: false });
     if (queryError) setError(queryError.message);
-    else setItems((data ?? []).map((row: any) => ({ ...row, endpoint: Array.isArray(row.endpoints) ? row.endpoints[0] ?? null : row.endpoints })) as Integration[]);
+    else setItems(((data ?? []) as unknown as IntegrationRow[]).map((row) => ({ ...row, endpoint: Array.isArray(row.endpoints) ? row.endpoints[0] ?? null : row.endpoints })));
     setLoading(false);
   }, []);
 
