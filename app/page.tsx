@@ -12,10 +12,10 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-relay-line bg-[#101a2a] p-6 lg:block">
-        <div className="flex items-center gap-3">
+        <Link href="/" aria-label="RelayOS home" className="flex items-center gap-3 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-relay-mint">
           <div className="grid h-10 w-10 place-items-center rounded-xl bg-relay-mint text-relay-ink"><Activity size={22} /></div>
           <div><div className="text-lg font-semibold tracking-tight">RelayOS</div><div className="text-xs text-relay-muted">by IHEETII</div></div>
-        </div>
+        </Link>
         <div className="mt-12 text-xs font-semibold uppercase tracking-[.18em] text-relay-muted">Workspace</div>
         <nav className="mt-4 space-y-1">
           <div className="rounded-xl bg-[#203248] px-4 py-3 text-sm font-medium text-relay-mint">Overview</div>
