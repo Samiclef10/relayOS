@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Activity, BellRing, Cable, CircleCheck, Workflow } from "lucide-react";
+import { Activity, Cable } from "lucide-react";
 
 type WorkspaceShellProps = {
-  active: "overview" | "events" | "endpoints" | "workflows" | "incidents" | "investigations" | "recoveries";
+  active: "overview" | "events" | "endpoints" | "workflows" | "incidents" | "investigations" | "recoveries" | "integrations";
   children: React.ReactNode;
 };
 
@@ -14,6 +14,7 @@ const navigation = [
   { label: "Incidents", href: "/incidents", key: "incidents" },
   { label: "Investigations", href: "/investigations", key: "investigations" },
   { label: "Recoveries", href: "/recoveries", key: "recoveries" },
+  { label: "Integrations", href: "/integrations", key: "integrations" },
 ] as const;
 
 export default function WorkspaceShell({ active, children }: WorkspaceShellProps) {
@@ -34,7 +35,6 @@ export default function WorkspaceShell({ active, children }: WorkspaceShellProps
               {item.label}
             </Link>
           ))}
-          <div className="rounded-xl px-4 py-3 text-sm text-slate-500">Integrations</div>
         </nav>
         <div className="mt-6 rounded-xl border border-relay-line p-4 lg:mt-12">
           <div className="flex items-center gap-2 text-sm font-medium"><Cable size={16} className="text-relay-mint" /> Workspace owner</div>
