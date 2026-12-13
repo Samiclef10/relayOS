@@ -2,7 +2,8 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Activity, ArrowLeft, ArrowRight, LoaderCircle, Plus, Workflow } from "lucide-react";
+import { Activity, ArrowRight, LoaderCircle, Plus, Workflow } from "lucide-react";
+import WorkspaceShell from "@/components/workspace-shell";
 import { createClient } from "@/lib/supabase/client";
 
 type Monitor = {
@@ -90,9 +91,9 @@ export default function WorkflowsPage() {
   }
 
   return (
+    <WorkspaceShell active="workflows">
     <main className="min-h-screen px-6 py-8 md:px-10">
       <div className="mx-auto max-w-5xl">
-        <Link href="/dashboard" className="inline-flex items-center gap-2 text-sm text-relay-muted hover:text-relay-mint"><ArrowLeft size={16} /> Back to workspace</Link>
         <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
           <div><div className="text-sm font-medium text-relay-mint">OUTCOME MONITORING</div><h1 className="mt-2 text-3xl font-semibold">Workflow monitors</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-relay-muted">Tell RelayOS which event starts a business process, what should happen next, and how long the outcome may take.</p></div>
           <div className="flex items-center gap-2 rounded-full border border-relay-line px-3 py-2 text-xs text-relay-muted"><Workflow size={15} className="text-relay-mint" /> Outcome tracking</div>
@@ -121,5 +122,6 @@ export default function WorkflowsPage() {
         <footer className="mt-12 border-t border-relay-line py-6 text-xs text-relay-muted">RelayOS by IHEETII TECHNOLOGIES LIMITED</footer>
       </div>
     </main>
+    </WorkspaceShell>
   );
 }
