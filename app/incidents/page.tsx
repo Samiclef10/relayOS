@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AlertTriangle, ArrowLeft, Clock3 } from "lucide-react";
+import { AlertTriangle, Clock3 } from "lucide-react";
+import WorkspaceShell from "@/components/workspace-shell";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function IncidentsPage() {
@@ -25,9 +26,9 @@ export default async function IncidentsPage() {
     .limit(50);
 
   return (
+    <WorkspaceShell active="incidents">
     <main className="min-h-screen px-6 py-8 md:px-10">
       <div className="mx-auto max-w-6xl">
-        <Link href="/dashboard" className="inline-flex items-center gap-2 text-sm text-relay-muted hover:text-relay-mint"><ArrowLeft size={16} /> Back to workspace</Link>
         <div className="mt-8"><div className="text-sm font-medium text-relay-mint">WORKFLOW RELIABILITY</div><h1 className="mt-2 text-3xl font-semibold">Incidents</h1><p className="mt-2 text-sm text-relay-muted">Failures and missed workflow outcomes that need attention.</p></div>
         {error && <p className="mt-6 text-sm text-red-300">Incidents could not be loaded: {error.message}</p>}
         <section className="mt-8">
@@ -37,5 +38,6 @@ export default async function IncidentsPage() {
         <footer className="mt-12 border-t border-relay-line py-6 text-xs text-relay-muted">RelayOS by IHEETII TECHNOLOGIES LIMITED</footer>
       </div>
     </main>
+    </WorkspaceShell>
   );
 }
