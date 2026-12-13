@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Activity, ArrowUpRight, BellRing, Cable, CircleCheck, Workflow } from "lucide-react";
+import WorkspaceShell from "@/components/workspace-shell";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function DashboardPage() {
@@ -34,22 +35,7 @@ export default async function DashboardPage() {
   ];
 
   return (
-    <main className="min-h-screen lg:grid lg:grid-cols-[250px_1fr]">
-      <aside className="hidden border-r border-relay-line bg-[#101a2a] p-6 lg:block">
-        <Link href="/dashboard" aria-label="RelayOS overview" className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-relay-mint text-relay-ink"><Activity size={22} /></div>
-          <div><div className="text-lg font-semibold tracking-tight">RelayOS</div><div className="text-xs text-relay-muted">by IHEETII</div></div>
-        </Link>
-        <div className="mt-12 text-xs font-semibold uppercase tracking-[.18em] text-relay-muted">Workspace</div>
-        <nav className="mt-4 space-y-1">
-          <div className="rounded-xl bg-[#203248] px-4 py-3 text-sm font-medium text-relay-mint">Overview</div>
-          {["Events", "Endpoints", "Workflow monitors", "Incidents", "Investigations", "Recoveries", "Integrations"].map((item) => item === "Events" ? <Link key={item} href="/events" className="block rounded-xl px-4 py-3 text-sm text-slate-300 hover:bg-[#203248] hover:text-relay-mint">{item}</Link> : item === "Endpoints" ? <Link key={item} href="/endpoints" className="block rounded-xl px-4 py-3 text-sm text-slate-300 hover:bg-[#203248] hover:text-relay-mint">{item}</Link> : item === "Workflow monitors" ? <Link key={item} href="/workflows" className="block rounded-xl px-4 py-3 text-sm text-slate-300 hover:bg-[#203248] hover:text-relay-mint">{item}</Link> : item === "Incidents" ? <Link key={item} href="/incidents" className="block rounded-xl px-4 py-3 text-sm text-slate-300 hover:bg-[#203248] hover:text-relay-mint">{item}</Link> : <div key={item} className="rounded-xl px-4 py-3 text-sm text-slate-500">{item}</div>)}
-        </nav>
-        <div className="mt-12 rounded-xl border border-relay-line p-4">
-          <div className="flex items-center gap-2 text-sm font-medium"><Cable size={16} className="text-relay-mint" /> Workspace owner</div>
-          <p className="mt-2 text-xs leading-5 text-relay-muted">Your workspace is isolated from other organizations.</p>
-        </div>
-      </aside>
+    <WorkspaceShell active="overview">
       <section>
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-relay-line px-6 py-5 md:px-10">
           <div><div className="text-sm text-relay-muted">{organization.name} / Overview</div><h1 className="mt-1 text-xl font-semibold">Your workspace</h1></div>
@@ -65,6 +51,6 @@ export default async function DashboardPage() {
           <footer className="mt-12 border-t border-relay-line py-6 text-xs text-relay-muted">RelayOS by IHEETII TECHNOLOGIES LIMITED</footer>
         </div>
       </section>
-    </main>
+    </WorkspaceShell>
   );
 }
