@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Activity, Cable, Palette, Users } from "lucide-react";
 import WorkspaceThemeProvider from "@/components/workspace-theme-provider";
+import WorkspaceSwitcher from "@/components/workspace-switcher";
 
 type WorkspaceShellProps = {
   active: "overview" | "events" | "endpoints" | "workflows" | "incidents" | "investigations" | "recoveries" | "integrations" | "appearance" | "access";
@@ -31,7 +32,8 @@ export default function WorkspaceShell({ active, children }: WorkspaceShellProps
             <div className="grid h-10 w-10 place-items-center rounded-xl bg-relay-mint text-relay-ink"><Activity size={22} /></div>
             <div><div className="text-lg font-semibold tracking-tight">RelayOS</div><div className="text-xs text-relay-muted">by IHEETII</div></div>
           </Link>
-          <div className="mt-7 text-xs font-semibold uppercase tracking-[.18em] text-relay-muted lg:mt-12">Workspace</div>
+          <WorkspaceSwitcher />
+          <div className="mt-7 text-xs font-semibold uppercase tracking-[.18em] text-relay-muted lg:mt-8">Workspace</div>
           <nav aria-label="Workspace navigation" className="mt-3 grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
             {navigation.map((item) => (
               <Link key={item.key} href={item.href} aria-current={active === item.key ? "page" : undefined}
