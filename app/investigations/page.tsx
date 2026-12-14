@@ -34,9 +34,9 @@ export default function InvestigationsPage() {
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) { window.location.href = "/login"; return; }
-    const { data: membership } = await supabase.from("memberships").select("organization_id").eq("user_id", user.id).order("created_at", { ascending: true }).limit(1).maybeSingle();
-    if (!membership?.organization_id) { window.location.href = "/onboarding"; return; }
-    setOrganizationId(membership.organization_id);
+    const { data: activeOrganizationId } = await supabase.rpc("get_active_workspace_id");
+    if (!activeOrganizationId) { window.location.href = "/onboarding"; return; }
+    setOrganizationId(activeOrganizationId);
     const { data, error: queryError } = await supabase.from("incidents")
       .select("id,title,description,severity,status,detected_at,event_id,events(event_type,source,correlation_id,payload,received_at),diagnoses(id,summary,likely_causes,recommended_actions,confidence,created_at,model_name)")
       .eq("organization_id", membership.organization_id)
