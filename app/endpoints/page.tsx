@@ -46,7 +46,7 @@ export default function EndpointsPage() {
     const { data, error: endpointError } = await supabase
       .from("endpoints")
       .select("id,name,public_id,is_active,last_received_at,created_at")
-      .eq("organization_id", membership.organization_id)
+      .eq("organization_id", activeOrganizationId)
       .order("created_at", { ascending: false });
     if (endpointError) setError(endpointError.message);
     else setEndpoints((data ?? []) as Endpoint[]);
