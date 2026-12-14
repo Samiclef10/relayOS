@@ -11,9 +11,10 @@ export default async function WorkspaceAccessPage() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
+  const { data: activeOrganizationId } = await supabase.rpc("get_active_workspace_id");
   const { data: membership } = await supabase.from("memberships")
     .select("organization_id,role,organizations(name)")
-    .eq("user_id", user.id).order("created_at", { ascending: true }).limit(1).maybeSingle();
+    .eq("user_id", user.id).eq("organization_id", activeOrganizationId).maybeSingle();
 
   if (!membership?.organization_id) redirect("/onboarding");
   if (!["owner", "admin"].includes(membership.role)) redirect("/dashboard");
