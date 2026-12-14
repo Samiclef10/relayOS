@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Activity, Cable, Palette } from "lucide-react";
+import { Activity, Cable, Palette, Users } from "lucide-react";
 import WorkspaceThemeProvider from "@/components/workspace-theme-provider";
 
 type WorkspaceShellProps = {
-  active: "overview" | "events" | "endpoints" | "workflows" | "incidents" | "investigations" | "recoveries" | "integrations" | "appearance";
+  active: "overview" | "events" | "endpoints" | "workflows" | "incidents" | "investigations" | "recoveries" | "integrations" | "appearance" | "access";
   children: React.ReactNode;
 };
 
@@ -19,6 +19,7 @@ const navigation = [
   { label: "Recoveries", href: "/recoveries", key: "recoveries" },
   { label: "Integrations", href: "/integrations", key: "integrations" },
   { label: "Appearance", href: "/appearance", key: "appearance" },
+  { label: "Workspace access", href: "/access", key: "access" },
 ] as const;
 
 export default function WorkspaceShell({ active, children }: WorkspaceShellProps) {
@@ -37,7 +38,7 @@ export default function WorkspaceShell({ active, children }: WorkspaceShellProps
                 className={active === item.key
                   ? "rounded-xl bg-white/10 px-4 py-3 text-sm font-medium text-relay-mint"
                   : "rounded-xl px-4 py-3 text-sm text-slate-300 transition hover:bg-white/10 hover:text-relay-mint"}>
-                <span className="inline-flex items-center gap-2">{item.key === "appearance" ? <Palette size={15} /> : null}{item.label}</span>
+                <span className="inline-flex items-center gap-2">{item.key === "appearance" ? <Palette size={15} /> : item.key === "access" ? <Users size={15} /> : null}{item.label}</span>
               </Link>
             ))}
           </nav>
