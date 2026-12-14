@@ -4,7 +4,9 @@
 
 :root {
   color-scheme: dark;
-  --relay-accent: 101 230 189;\n  --relay-background: #0c1421;\n  --relay-sidebar-background: #0a101a;
+  --relay-accent: 101 230 189;
+  --relay-background: #0c1421;
+  --relay-sidebar-background: #0a101a;
 }
 * { box-sizing: border-box; }
 html, body { min-height: 100%; }
