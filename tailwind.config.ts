@@ -9,7 +9,7 @@ const config: Config = {
           ink: "#101827",
           panel: "#172235",
           line: "#27364b",
-          mint: "#65E6BD",
+          mint: "rgb(var(--relay-accent) / <alpha-value>)",
           muted: "#91A0B5"
         }
       }
