@@ -44,7 +44,7 @@ export default function WorkflowsPage() {
     const { data, error: monitorError } = await supabase
       .from("workflows")
       .select("id,name,trigger_event_type,expected_steps,completion_sla_seconds,is_active,created_at")
-      .eq("organization_id", membership.organization_id)
+      .eq("organization_id", activeOrganizationId)
       .order("created_at", { ascending: false });
     if (monitorError) setError(monitorError.message);
     else setMonitors((data ?? []) as Monitor[]);
