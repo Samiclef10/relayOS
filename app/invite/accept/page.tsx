@@ -7,8 +7,6 @@ export default async function AcceptWorkspaceInvitationPage() {
   if (!user) redirect("/login?next=/invite/accept");
 
   const { data: organizationId, error } = await supabase.rpc("accept_workspace_invitation");
-  if (error || !organizationId) {
-    redirect("/dashboard?invite=invalid");
-  }
+  if (error || !organizationId) redirect("/invite/invalid");
   redirect("/dashboard?invite=accepted");
 }
