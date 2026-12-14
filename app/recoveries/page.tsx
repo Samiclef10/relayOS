@@ -43,8 +43,8 @@ export default function RecoveriesPage() {
     if (!activeOrganizationId) { window.location.href = "/onboarding"; return; }
     setOrganizationId(activeOrganizationId);
     const [recoveryResult, incidentResult] = await Promise.all([
-      supabase.from("recoveries").select("id,title,description,action_type,status,resolution_notes,incident_id,created_at,started_at,completed_at,incidents(title,severity)").eq("organization_id", membership.organization_id).order("created_at", { ascending: false }),
-      supabase.from("incidents").select("id,title,severity,status").eq("organization_id", membership.organization_id).in("status", ["open","investigating"]).order("detected_at", { ascending: false }).limit(100),
+      supabase.from("recoveries").select("id,title,description,action_type,status,resolution_notes,incident_id,created_at,started_at,completed_at,incidents(title,severity)").eq("organization_id", activeOrganizationId).order("created_at", { ascending: false }),
+      supabase.from("incidents").select("id,title,severity,status").eq("organization_id", activeOrganizationId).in("status", ["open","investigating"]).order("detected_at", { ascending: false }).limit(100),
     ]);
     if (recoveryResult.error) setError(recoveryResult.error.message);
     else setItems((recoveryResult.data ?? []) as unknown as Recovery[]);
