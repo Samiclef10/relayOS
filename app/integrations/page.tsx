@@ -56,7 +56,7 @@ export default function IntegrationsPage() {
     const { data: activeOrganizationId, error: membershipError } = await supabase.rpc("get_active_workspace_id");
     if (membershipError || !activeOrganizationId) { window.location.href = "/onboarding"; return; }
     setOrganizationId(activeOrganizationId);
-    const { data, error: queryError } = await supabase.from("integrations").select("id,name,provider,status,endpoint_id,created_at,endpoints(name,public_id,last_received_at)").eq("organization_id", membership.organization_id).order("created_at", { ascending: false });
+    const { data, error: queryError } = await supabase.from("integrations").select("id,name,provider,status,endpoint_id,created_at,endpoints(name,public_id,last_received_at)").eq("organization_id", activeOrganizationId).order("created_at", { ascending: false });
     if (queryError) setError(queryError.message);
     else setItems(((data ?? []) as unknown as Row[]).map((row) => ({ ...row, endpoint: Array.isArray(row.endpoints) ? row.endpoints[0] ?? null : row.endpoints })));
     setLoading(false);
