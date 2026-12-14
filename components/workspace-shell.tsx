@@ -24,8 +24,8 @@ const navigation = [
 export default function WorkspaceShell({ active, children }: WorkspaceShellProps) {
   return (
     <WorkspaceThemeProvider>
-      <div className="min-h-screen lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
-        <aside className="border-b border-relay-line bg-[#101a2a] p-5 sm:p-6 lg:min-h-screen lg:border-b-0 lg:border-r">
+      <div className="min-h-screen bg-[var(--relay-background)] lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
+        <aside className="border-b border-relay-line bg-[var(--relay-sidebar-background)] p-5 sm:p-6 lg:min-h-screen lg:border-b-0 lg:border-r">
           <Link href="/dashboard" aria-label="RelayOS overview" className="flex items-center gap-3">
             <div className="grid h-10 w-10 place-items-center rounded-xl bg-relay-mint text-relay-ink"><Activity size={22} /></div>
             <div><div className="text-lg font-semibold tracking-tight">RelayOS</div><div className="text-xs text-relay-muted">by IHEETII</div></div>
@@ -35,8 +35,8 @@ export default function WorkspaceShell({ active, children }: WorkspaceShellProps
             {navigation.map((item) => (
               <Link key={item.key} href={item.href} aria-current={active === item.key ? "page" : undefined}
                 className={active === item.key
-                  ? "rounded-xl bg-[#203248] px-4 py-3 text-sm font-medium text-relay-mint"
-                  : "rounded-xl px-4 py-3 text-sm text-slate-300 transition hover:bg-[#203248] hover:text-relay-mint"}>
+                  ? "rounded-xl bg-white/10 px-4 py-3 text-sm font-medium text-relay-mint"
+                  : "rounded-xl px-4 py-3 text-sm text-slate-300 transition hover:bg-white/10 hover:text-relay-mint"}>
                 <span className="inline-flex items-center gap-2">{item.key === "appearance" ? <Palette size={15} /> : null}{item.label}</span>
               </Link>
             ))}
@@ -46,7 +46,7 @@ export default function WorkspaceShell({ active, children }: WorkspaceShellProps
             <p className="mt-2 text-xs leading-5 text-relay-muted">Your workspace is isolated from other organizations.</p>
           </div>
         </aside>
-        <div className="min-w-0">{children}</div>
+        <main className="min-w-0 bg-[var(--relay-background)]">{children}</main>
       </div>
     </WorkspaceThemeProvider>
   );
