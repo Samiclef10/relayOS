@@ -3,6 +3,9 @@ import WorkspaceShell from "@/components/workspace-shell";
 import WorkspaceAccessManager from "@/components/workspace-access-manager";
 import { createClient } from "@/lib/supabase/server";
 
+type MemberRecord = { id: string; user_id: string; role: string; permissions: Record<string, string[]>; created_at: string };
+type InvitationRecord = { id: string; email: string; role: string; created_at: string; expires_at: string };
+
 export default async function WorkspaceAccessPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -32,8 +35,8 @@ export default async function WorkspaceAccessPage() {
       organizationId={membership.organization_id}
       currentRole={membership.role}
       currentUserId={user.id}
-      initialMembers={(membersResult.data ?? []) as any}
-      initialInvitations={(invitationsResult.data ?? []) as any}
+      initialMembers={(membersResult.data ?? []) as MemberRecord[]}
+      initialInvitations={(invitationsResult.data ?? []) as InvitationRecord[]}
     />
   </WorkspaceShell>;
 }
