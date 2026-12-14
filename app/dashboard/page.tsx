@@ -9,12 +9,12 @@ export default async function DashboardPage() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
+  const { data: activeOrganizationId } = await supabase.rpc("get_active_workspace_id");
   const { data: membership } = await supabase
     .from("memberships")
     .select("role, organizations(id, name, slug)")
     .eq("user_id", user.id)
-    .order("created_at", { ascending: true })
-    .limit(1)
+    .eq("organization_id", activeOrganizationId)
     .maybeSingle();
 
   const organization = membership?.organizations as unknown as { id: string; name: string; slug: string } | null;
