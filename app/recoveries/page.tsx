@@ -39,9 +39,9 @@ export default function RecoveriesPage() {
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) { window.location.href = "/login"; return; }
-    const { data: membership } = await supabase.from("memberships").select("organization_id").eq("user_id", user.id).order("created_at", { ascending: true }).limit(1).maybeSingle();
-    if (!membership?.organization_id) { window.location.href = "/onboarding"; return; }
-    setOrganizationId(membership.organization_id);
+    const { data: activeOrganizationId } = await supabase.rpc("get_active_workspace_id");
+    if (!activeOrganizationId) { window.location.href = "/onboarding"; return; }
+    setOrganizationId(activeOrganizationId);
     const [recoveryResult, incidentResult] = await Promise.all([
       supabase.from("recoveries").select("id,title,description,action_type,status,resolution_notes,incident_id,created_at,started_at,completed_at,incidents(title,severity)").eq("organization_id", membership.organization_id).order("created_at", { ascending: false }),
       supabase.from("incidents").select("id,title,severity,status").eq("organization_id", membership.organization_id).in("status", ["open","investigating"]).order("detected_at", { ascending: false }).limit(100),
