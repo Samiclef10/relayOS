@@ -2,7 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
+:root {
+  color-scheme: dark;
+  --relay-accent: 101 230 189;
+}
 * { box-sizing: border-box; }
 html, body { min-height: 100%; }
 body {
