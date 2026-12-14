@@ -35,17 +35,12 @@ export default function WorkflowsPage() {
       window.location.href = "/login";
       return;
     }
-    const { data: membership, error: membershipError } = await supabase
-      .from("memberships")
-      .select("organization_id")
-      .eq("user_id", user.id)
-      .limit(1)
-      .maybeSingle();
-    if (membershipError || !membership?.organization_id) {
+    const { data: activeOrganizationId, error: membershipError } = await supabase.rpc("get_active_workspace_id");
+    if (membershipError || !activeOrganizationId) {
       window.location.href = "/onboarding";
       return;
     }
-    setOrganizationId(membership.organization_id);
+    setOrganizationId(activeOrganizationId);
     const { data, error: monitorError } = await supabase
       .from("workflows")
       .select("id,name,trigger_event_type,expected_steps,completion_sla_seconds,is_active,created_at")
