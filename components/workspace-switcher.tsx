@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Building2, ChevronDown, LoaderCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -13,7 +13,6 @@ export default function WorkspaceSwitcher() {
   const [loading,setLoading]=useState(true);
   const [switching,setSwitching]=useState(false);
   const [error,setError]=useState("");
-  const router=useRouter();
   const pathname=usePathname();
 
   useEffect(()=>{
@@ -48,8 +47,6 @@ export default function WorkspaceSwitcher() {
     const {error:changeError}=await supabase.rpc("set_active_workspace",{_organization_id:id});
     if(changeError){setError(changeError.message);setSwitching(false);return;}
     setActiveId(id);
-    router.push(pathname==="/access"?"/dashboard":pathname);
-    router.refresh();
     window.location.assign(pathname==="/access"?"/dashboard":pathname);
   }
 
