@@ -5,7 +5,9 @@ import { createClient } from "@/lib/supabase/client";
 
 type ThemeContextValue = {
   color: string;
+  background: string;
   setColor: (color: string) => void;
+  setBackground: (color: string) => void;
   saveColor: () => Promise<void>;
   saving: boolean;
   saved: boolean;
@@ -13,6 +15,7 @@ type ThemeContextValue = {
 };
 
 const DEFAULT_COLOR = "#65E6BD";
+const DEFAULT_BACKGROUND = "#0c1421";
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function toRgb(hex: string) {
@@ -28,6 +31,7 @@ export function useWorkspaceTheme() {
 
 export default function WorkspaceThemeProvider({ children }: { children: React.ReactNode }) {
   const [color, setColorState] = useState(DEFAULT_COLOR);
+  const [background, setBackgroundState] = useState(DEFAULT_BACKGROUND);
   const [userId, setUserId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -40,10 +44,10 @@ export default function WorkspaceThemeProvider({ children }: { children: React.R
       const { data: { user } } = await supabase.auth.getUser();
       if (!active || !user) return;
       setUserId(user.id);
-      const { data } = await supabase.from("profiles").select("dashboard_color").eq("id", user.id).maybeSingle();
-      if (active && data?.dashboard_color && /^#[0-9A-Fa-f]{6}$/.test(data.dashboard_color)) {
-        setColorState(data.dashboard_color);
-      }
+      const { data } = await supabase.from("profiles").select("dashboard_color, dashboard_background").eq("id", user.id).maybeSingle();
+      if (!active || !data) return;
+      if (data.dashboard_color && /^#[0-9A-Fa-f]{6}$/.test(data.dashboard_color)) setColorState(data.dashboard_color);
+      if (data.dashboard_background && /^#[0-9A-Fa-f]{6}$/.test(data.dashboard_background)) setBackgroundState(data.dashboard_background);
     }
     void loadPreference();
     return () => { active = false; };
@@ -52,6 +56,13 @@ export default function WorkspaceThemeProvider({ children }: { children: React.R
   const setColor = useCallback((next: string) => {
     if (!/^#[0-9A-Fa-f]{6}$/.test(next)) return;
     setColorState(next);
+    setSaved(false);
+    setError(null);
+  }, []);
+
+  const setBackground = useCallback((next: string) => {
+    if (!/^#[0-9A-Fa-f]{6}$/.test(next)) return;
+    setBackgroundState(next);
     setSaved(false);
     setError(null);
   }, []);
@@ -65,19 +76,29 @@ export default function WorkspaceThemeProvider({ children }: { children: React.R
     setSaved(false);
     setError(null);
     const supabase = createClient();
-    const { error: updateError } = await supabase.from("profiles").update({ dashboard_color: color }).eq("id", userId);
+    const { error: updateError } = await supabase.from("profiles").update({
+      dashboard_color: color,
+      dashboard_background: background
+    }).eq("id", userId);
     setSaving(false);
     if (updateError) {
-      setError("Your color could not be saved. Please try again.");
+      setError("Your appearance could not be saved. Please try again.");
       return;
     }
     setSaved(true);
-  }, [color, userId]);
+  }, [background, color, userId]);
 
-  const value = useMemo(() => ({ color, setColor, saveColor, saving, saved, error }), [color, setColor, saveColor, saving, saved, error]);
+  const value = useMemo(() => ({ color, background, setColor, setBackground, saveColor, saving, saved, error }), [color, background, setColor, setBackground, saveColor, saving, saved, error]);
   return (
     <ThemeContext.Provider value={value}>
-      <div style={{ ["--relay-accent" as string]: toRgb(color) } as React.CSSProperties} className="min-h-screen">
+      <div
+        style={{
+          ["--relay-accent" as string]: toRgb(color),
+          ["--relay-background" as string]: background,
+          ["--relay-sidebar-background" as string]: `color-mix(in srgb, ${background} 84%, #000000)`
+        } as React.CSSProperties}
+        className="min-h-screen"
+      >
         {children}
       </div>
     </ThemeContext.Provider>
