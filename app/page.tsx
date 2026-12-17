@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, ArrowRight, BellRing, CheckCircle2, Clock3, GitBranch, ShieldCheck, Workflow, Zap, AlertTriangle, Eye, RefreshCw } from "lucide-react";
+import { Activity, ArrowRight, BellRing, CheckCircle2, Clock3, ShieldCheck, Workflow, Zap, AlertTriangle, Eye } from "lucide-react";
 
 const capabilities = [
   { icon: Eye, title: "See the whole process", description: "Bring important events from your business tools into one timeline, with the context your team needs." },
@@ -84,7 +84,7 @@ export default function Home() {
 
       <section id="integrations" className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-24">
         <div className="grid gap-10 md:grid-cols-2 md:items-center">
-          <div><div className="text-xs font-semibold uppercase tracking-[.2em] text-relay-mint">FITS YOUR EXISTING STACK</div><h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Keep the tools your business already depends on.</h2><p className="mt-5 text-sm leading-7 text-relay-muted">RelayOS is designed to complement your CRM and automation tools, not replace them. Send structured events to a RelayOS endpoint using an HTTP request or webhook from a system that supports it.</p><p className="mt-4 text-xs leading-6 text-relay-muted">Native app integrations are not implied here. Availability depends on each platform's ability to send events to your endpoint.</p></div>
+          <div><div className="text-xs font-semibold uppercase tracking-[.2em] text-relay-mint">FITS YOUR EXISTING STACK</div><h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Keep the tools your business already depends on.</h2><p className="mt-5 text-sm leading-7 text-relay-muted">RelayOS is designed to complement your CRM and automation tools, not replace them. Send structured events to a RelayOS endpoint using an HTTP request or webhook from a system that supports it.</p><p className="mt-4 text-xs leading-6 text-relay-muted">Native app integrations are not implied here. Availability depends on each platform&apos;s ability to send events to your endpoint.</p></div>
           <div className="grid grid-cols-2 gap-3">
             {["CRM platforms","Websites and forms","Automation tools","Payment systems","Internal applications","Custom APIs"].map((item) => <div key={item} className="flex items-center gap-3 rounded-xl border border-relay-line bg-relay-panel p-4 text-sm"><Zap size={16} className="shrink-0 text-relay-mint"/>{item}</div>)}
           </div>
